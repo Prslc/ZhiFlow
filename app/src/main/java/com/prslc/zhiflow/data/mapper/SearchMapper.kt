@@ -104,12 +104,21 @@ private fun ZhihuSearchContent.toPerson(): PersonDto = PersonDto(
 /**
  * Turns the words offered before anything is typed into the rows the search box shows.
  *
+ * The server recalls a phrase more than once when several of its sources surface it, and the rows
+ * are drawn under the phrase itself, so a phrase reaches the box once: the row keeps the place of
+ * its first sighting and is marked hot if any of its entries was.
+ *
  * @return The phrases, each carrying whether the server marked it as a hot search.
  */
-internal fun ZhihuPresetWordsResponse.toHotQueries(): List<HotQueryDto> = presetWords.words
-    .map { word ->
+internal fun ZhihuPresetWordsResponse.toHotQueries(): List<HotQueryDto> {
+    val phrases = linkedMapOf<String, Boolean>()
+    presetWords.words.forEach { word ->
         // The phrase to search for is real_query; query is what is drawn, and for a preset
         // word the two are the same string.
-        HotQueryDto(query = word.realQuery.ifBlank { word.query }, isHot = word.label == "hot")
+        val query = word.realQuery.ifBlank { word.query }
+        if (query.isBlank()) return@forEach
+
+        phrases[query] = phrases[query] == true || word.label == "hot"
     }
-    .filter { it.query.isNotBlank() }
+    return phrases.map { (query, isHot) -> HotQueryDto(query = query, isHot = isHot) }
+}

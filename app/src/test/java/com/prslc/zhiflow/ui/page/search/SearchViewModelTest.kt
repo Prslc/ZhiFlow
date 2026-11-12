@@ -240,6 +240,21 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun `a phrase the endpoint offers twice is offered once`() {
+        // The rows are keyed by the phrase itself, and a key measured twice throws where the list
+        // is drawn, so the box may not be handed the same words twice.
+        val backend = Backend {
+            """{"suggest":[{"query":"ada"},{"query":"ada"},{"query":"adalovelace"}]}"""
+        }
+        val viewModel = viewModel(backend)
+
+        viewModel.onQueryChange("ad")
+        awaitUntil("the suggestions") { viewModel.suggestions.isNotEmpty() }
+
+        assertEquals(listOf("ada", "adalovelace"), viewModel.suggestions)
+    }
+
+    @Test
     fun `clearing the box offers nothing and asks for nothing`() {
         val backend = Backend { """{"suggest":[{"query":"ada"}]}""" }
         val viewModel = viewModel(backend)
@@ -366,6 +381,24 @@ class SearchViewModelTest {
 
         assertEquals("grace", viewModel.submittedQuery)
         assertEquals(listOf("grace"), shownIds(viewModel))
+    }
+
+    @Test
+    fun `a hot phrase recalled twice is offered once and keeps its mark`() {
+        // Several recall sources can surface one phrase; the two entries are one row, and it is
+        // hot because one of them said so.
+        val backend = Backend {
+            """{"preset_words":{"words":[""" +
+                """{"query":"ada","real_query":"ada"},""" +
+                """{"query":"ada","real_query":"ada","label":"hot"}]}}"""
+        }
+        val viewModel = viewModel(backend)
+
+        viewModel.loadHotQueries(SearchTab.GENERAL)
+        awaitUntil("the hot phrases") { viewModel.hotQueries.isNotEmpty() }
+
+        assertEquals(listOf("ada"), viewModel.hotQueries.map { it.query })
+        assertTrue(viewModel.hotQueries.single().isHot)
     }
 
     @Test

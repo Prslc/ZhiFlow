@@ -62,11 +62,15 @@ class SearchRepository(private val service: SearchService) {
      * Asks for what the reader might mean, given what they have typed so far.
      *
      * @param query The text so far.
-     * @return A [Result] holding the phrases, each ready to be searched for as it stands.
+     * @return A [Result] holding the phrases, each ready to be searched for as it stands and
+     *   appearing once.
      */
     suspend fun suggest(query: String): Result<List<String>> = service.suggest(query)
         .mapOffMain { response ->
-            response.suggest.map { it.query }.filter { it.isNotBlank() }
+            // The same phrase can come back twice (a completion offered under two tabs, say), and
+            // the rows are drawn under the phrase itself: a second copy of the words is the same
+            // row twice, which is a key measured twice where it is drawn.
+            response.suggest.map { it.query }.filter { it.isNotBlank() }.distinct()
         }
 
     /**
