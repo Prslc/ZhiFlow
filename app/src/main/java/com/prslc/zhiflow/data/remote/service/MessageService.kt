@@ -9,6 +9,9 @@ import com.prslc.zhiflow.core.network.sealedBody
 import com.prslc.zhiflow.data.model.notification.ZhihuMessage
 import com.prslc.zhiflow.data.model.notification.ZhihuMessageUser
 import com.prslc.zhiflow.data.model.notification.ZhihuMessagesResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -18,6 +21,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
  *
  * Reading one is plain text; what this app writes is sealed, which the body's own builder does.
  */
+@SingleIn(AppScope::class)
+@Inject
 class MessageService(private val api: ApiClient) {
 
     /**

@@ -7,11 +7,16 @@ import com.prslc.zhiflow.data.model.comment.CommentResponse
 import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.content.SegmentLikeTarget
 import com.prslc.zhiflow.data.remote.service.CommentService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Repository responsible for orchestrating comment data from [CommentService].
  * It wraps responses in [Result] and handles domain-specific error mapping.
  */
+@SingleIn(AppScope::class)
+@Inject
 class CommentRepository(private val service: CommentService) {
 
     /**

@@ -4,12 +4,17 @@ import com.prslc.zhiflow.core.network.ApiClient
 import com.prslc.zhiflow.core.network.BASE_URL
 import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.data.model.feed.ZhihuResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 
 /**
  * Service handling feed-related API requests using OkHttp.
  */
+@SingleIn(AppScope::class)
+@Inject
 class FeedService(private val api: ApiClient) {
 
     /**

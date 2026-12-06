@@ -20,7 +20,7 @@ snapshot that goes stale, and neither is a rule.
 | Layer | Technology |
 |-------|-----------|
 | UI | Jetpack Compose + Material 3 + Navigation 3 (`NavDisplay`, routes implement `NavKey`) |
-| DI | Koin |
+| DI | Metro |
 | HTTP | OkHttp 5 with a custom interceptor |
 | Serialization | kotlinx-serialization-json (used for both DTOs and Navigation routes) |
 | Image Loading | Coil 3 (OkHttp network fetcher, GIF support, disk + memory cache) |
@@ -61,7 +61,7 @@ The layers, as a place to put a file rather than an inventory of what is there:
 | A service call and its mapping | `data/repository/`, returning `Result<T>` | throwing, or mapping off the `Result` |
 | Segments → `RichTextElement` | `data/remote/parser/`, on `Dispatchers.Default` | touching theme or colors: one parse serves both modes |
 | The current user's identity | `data/session/`: the hash id in memory, the credential store, the session manager | credentials read anywhere but `CredentialStore` |
-| Wiring | `di/`, the single Koin module | a second module |
+| Wiring | `di/`, the application graph and ViewModel factory | a second application graph |
 | A reusable widget no page owns | `ui/component/` (`common`, `preference`, `richtext`, `widget`) | something only one page uses |
 | Theme, type, colors | `ui/theme/` | a color literal in a page |
 | Routes, the entry provider, the `Navigator` | `ui/navigation/` | navigation resolved inside a widget |
@@ -112,24 +112,20 @@ is where one becomes the other:
 - **`HeaderProvider`** is an `object` that initializes the dynamic User-Agent via `WebSettings` at app startup, and produces the signature header through the native library.
 - **HTTP log** — `HttpLogInterceptor` records API traffic into `HttpLogStore` (bounded, in-memory, newest first) for the in-app log screen. It records only requests to the `BASE_URL` host (Coil shares the same client), never records headers, and never writes to logcat. Failures are always recorded; the Debug-page toggle (prefs key `http_log_enabled`) additionally captures successful requests.
 
-### DI (Koin)
+### DI (Metro)
 
-Single module `appModule` in `di/AppModule.kt`. Uses DSL:
-- `singleOf(::ClassName)` for services and repositories
-- `viewModelOf(::ViewModelName)` for ViewModels
-- `single { get<HttpClientProvider>().okHttpClient }` for the OkHttpClient instance
-- `SharedPreferences` is provided as a `single` pointing to the `"temp_auth_prefs"` file
-- `ApiClient` is what every service takes, because the funnel (`safeApiCall`/`safeExecute`) is an inline extension: anything it needs on every call has to hang off its receiver. Its `SessionGate` is resolved lazily — the gate needs a client of its own to talk to the server with, so the two cannot be built in either order
-- `SessionManager` is bound under both its own type and `SessionGate`. Koin matches keys exactly, so an interface binding does not answer a request for the concrete type; the startup path asks for the manager and the funnel asks for the gate
-- `UserSession` is a `single` caching the current user's hash id in memory, tagged with the access token it was resolved under, so a login, a sign-out or a drop to guest invalidates it by changing the token. It depends on `UserService` and `CredentialStore` and must never be made to depend on `UserRepository`; `CredentialStore` must stay in `core` for the same reason — either would form a DI cycle
-- Koin is started in `Application.onCreate()` with `startKoin { ... }`, and an anonymous session is fetched immediately after
+- `Application.onCreate()` creates one `AppGraph` with the application context after native preload. It then initializes the User-Agent and prefetches the guest session.
+- Put `@Inject` and `@SingleIn(AppScope::class)` on services, repositories and shared stores. Declare interface aliases with `@Binds` in `di/AppGraph.kt`. The graph provides `SharedPreferences` for `"temp_auth_prefs"`, the API client from `HttpClientProvider`, and Coil's singleton image loader.
+- Put `@Inject`, `@ViewModelKey` and `@ContributesIntoMap(AppScope::class)` on each ViewModel. Specify `binding<ViewModel>()` for classes with an intermediate ViewModel superclass.
+- `ApiClient` injects `() -> SessionGate` and resolves it lazily so the auth service can use the same client. The `SessionGate` alias and startup both reach the same app-scoped `SessionManager`.
+- `UserSession` caches the current user's hash id in memory, tagged with its access token. It depends on `UserService` and `CredentialStore`. Keep `CredentialStore` in `core` and access `UserService` directly to avoid a graph cycle through `UserRepository`.
 
 ### Navigation
 
 - **The stack holds visits, not routes**: `NavVisit` carries a route plus the id of that visit, handed out by the `Navigator` as it pushes and saved with the stack. A route is not unique — the same question can sit in the stack twice (read it, open one of its answers, tap that answer's title to come back) — and navigation names an entry's saved state and ViewModel by its content key, so without the id the two visits would share both.
 - **Routes are `NavKey`s**: `@Serializable` data classes/objects in `Route.kt`, each implementing `NavKey`. The whole navigation state is one `rememberNavBackStack(RootVisit)` in `MainActivity`, which nav3 saves across configuration changes and process death. A route is written down as its class name plus its serialized form and read back with `Class.forName`, so it stays a `@Serializable` type with no hand-written parsing.
 - **`NavDisplay`** draws the top of that stack, and `contentGraph` (`NavGraph.kt`) answers which screen a visit draws; the visit's id is the entry's content key. A destination reads its parameters off the route it is handed and pops through the `Navigator`; there is no `NavController`.
-- **`entryDecorators`** — the display adds the saveable-state decorator on its own, but `rememberViewModelStoreNavEntryDecorator()` has to be named. Without it every destination resolves `koinViewModel()` against the activity's store, and two content pages would share one ViewModel.
+- **`entryDecorators`** — the display adds the saveable-state decorator on its own, but `rememberViewModelStoreNavEntryDecorator()` has to be named. Without it every destination resolves `metroViewModel()` against the activity's store, and two content pages would share one ViewModel.
 - **One stack, not one per tab.** `MainContainer` is the bottom of the stack and never popped; it holds the three tabs (Home, Message, Profile) in a `HorizontalPager` with a `NavigationBar`, and details are pushed above it. The bar lives inside `MainContainer`, so a detail covers the tabs rather than belonging to one of them, and per-tab back stacks would not change anything a reader can see. They become necessary only if the bar is ever drawn on a detail page — that is an interaction change, not a navigation detail.
 - Detail screens (`AnswerDetail`, `ArticleDetail`, `PinDetail`, `QuestionDetail`, `PeopleDetail`, `Settings`, `ReadingSettings`, `About`, `OpenSourceLicense`, `ReadHistory`, `CollectionContents`, `HttpLog`, `DebugTools`, `Search`) are separate destinations pushed onto that stack. `ReadingSettings` is the one layer down from `Settings`: how large a content page's text is, how far apart its characters and lines sit, how much room it leaves, whether it marks the passages that carry comments, and whether its progress bar and its bars are shown. `DebugTools` is the one the settings page hides until the developer tools are unlocked. `AnswerDetail`, `ArticleDetail` and `PinDetail` all land on `ContentDetailScreen`, whose bar is one row that goes with the finger: a pin's title rides in that row, while an answer's or an article's folds from a title held above it.
 - **`Navigator`** — holds the `NavBackStack` + `Context` + `UriHandler`. Exposed via `CompositionLocalProvider` as `LocalNavigator`. Handles URL→route resolution via `LinkParser`. `navigate` drops a route equal to the one on top, which is where two taps on one row would otherwise open the page twice.
@@ -223,8 +219,8 @@ Do not pass a snackbar host down through a `CompositionLocal`: two of these rows
 - **Credentials**: The session lives in `SharedPreferences` (`"temp_auth_prefs"`) behind `CredentialStore`, read fresh on every request so a write reaches the next one with nothing having to be told. It also publishes the session as a `StateFlow`, for what draws the session rather than requests it — a screen has no request of its own that would come back and tell it. Cookies are not among them; those are the cookie jar's. DebugScreen manages the device id only, and `http_log_enabled` shares the file and survives.
 - **Screen navigation**: Use `LocalNavigator.current` inside screens for item-click navigation (see `ReadHistoryScreen`, `CollectionContentsScreen`). Do NOT pass `onItemClick: (String, String) -> Unit` callbacks from `contentGraph` — the screen resolves its own navigation via `navigator.navigateToContent(id, type)`. This keeps entries thin and avoids callback threading through multiple layers.
 - **The payload's shape is settled in the mapper, not where it is drawn**: where an endpoint offers one value under several spellings — a title on the item or on its question, an account's token or its hash, a count under one name or another — the mapper picks one and the DTO carries it under a single name. A screen reads what it is handed and decides how it looks; it does not repair the payload and does not choose between two fields. `x.token.ifBlank { x.id }` inside an `onClick` is that rule living at the call site: nothing fails when the next row forgets it, and the third row copies it. Which side a line belongs on: it would change when the API changes → the mapper; it would change when the page looks wrong → the screen.
-- **A ViewModel action is not navigation**: a composable that takes a `viewModel:` parameter must not hand anything *derived from it* to another composable — `remember(viewModel) { viewModel::openFeedback }` passed into a list row is `ComposeViewModelForwarding`, an error that fails `./gradlew lint`. Such a callback arrives as a parameter instead, from a caller that holds the ViewModel as a local (`MainScreen`'s `val feedViewModel = koinViewModel()`), which is not a forwarding. The bullets above still stand: a callback carrying no ViewModel belongs inside the screen.
-- **A ViewModel's identity is where it is resolved**: `koinViewModel()` answers from whatever `ViewModelStoreOwner` is in force, so two screens share one instance only while they resolve in the same scope. Before moving a ViewModel to another scope — an entry's store to the activity's, say — list every place that resolves its type and confirm they all still land in the same store. One call site left behind is a second instance: the same type, no error, nothing lint can see, and a screen whose list nothing else can move.
+- **A ViewModel action is not navigation**: a composable that takes a `viewModel:` parameter must not hand anything *derived from it* to another composable — `remember(viewModel) { viewModel::openFeedback }` passed into a list row is `ComposeViewModelForwarding`, an error that fails `./gradlew lint`. Such a callback arrives as a parameter instead, from a caller that holds the ViewModel as a local (`MainScreen`'s `val feedViewModel = metroViewModel()`), which is not a forwarding. The bullets above still stand: a callback carrying no ViewModel belongs inside the screen.
+- **A ViewModel's identity is where it is resolved**: `metroViewModel()` answers from whatever `ViewModelStoreOwner` is in force, so two screens share one instance only while they resolve in the same scope. Before moving a ViewModel to another scope — an entry's store to the activity's, say — list every place that resolves its type and confirm they all still land in the same store. One call site left behind is a second instance: the same type, no error, nothing lint can see, and a screen whose list nothing else can move.
 
 ## Git Conventions
 

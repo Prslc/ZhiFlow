@@ -5,6 +5,9 @@ import com.prslc.zhiflow.data.dto.ColumnDto
 import com.prslc.zhiflow.data.dto.ColumnItemDto
 import com.prslc.zhiflow.data.mapper.toDto
 import com.prslc.zhiflow.data.remote.service.ColumnService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /** A page of a column's list, and whether it was the last of them. */
 data class ColumnItemsResult(
@@ -12,6 +15,8 @@ data class ColumnItemsResult(
     val isEnd: Boolean,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class ColumnRepository(
     private val service: ColumnService,
 ) {

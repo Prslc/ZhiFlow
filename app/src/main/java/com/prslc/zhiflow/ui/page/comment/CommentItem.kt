@@ -49,8 +49,8 @@ import com.prslc.zhiflow.ui.component.common.BadgeLabel
 import com.prslc.zhiflow.ui.component.richtext.component.ImageComponent
 import com.prslc.zhiflow.ui.component.richtext.component.rememberEmojiContent
 import com.prslc.zhiflow.ui.component.richtext.withThemeSpans
-import com.prslc.zhiflow.ui.component.widget.ImageLightboxController
 import com.prslc.zhiflow.ui.component.widget.LightboxItem
+import com.prslc.zhiflow.ui.component.widget.LocalImageLightboxController
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
@@ -63,7 +63,6 @@ import com.prslc.zhiflow.ui.preview.sampleDislikedComment
 import com.prslc.zhiflow.ui.preview.sampleReply
 import com.prslc.zhiflow.ui.preview.sampleReplyByAuthor
 import com.prslc.zhiflow.ui.theme.TextStyles
-import org.koin.compose.koinInject
 
 /**
  * One comment. A topping badge rides the comment's first line rather than taking a line of its own.
@@ -85,7 +84,7 @@ fun CommentItem(
     )
 
     val navigator = LocalNavigator.current
-    val lightbox = koinInject<ImageLightboxController>()
+    val lightbox = LocalImageLightboxController.current
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
 
     val body = comment.parsedContent.text.withThemeSpans()

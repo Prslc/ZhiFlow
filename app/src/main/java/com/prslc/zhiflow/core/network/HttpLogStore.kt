@@ -2,6 +2,9 @@ package com.prslc.zhiflow.core.network
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,6 +16,8 @@ import kotlinx.coroutines.flow.update
  * Entries never touch disk and never reach logcat: response bodies can carry
  * personal data, and logcat's noise is the problem this exists to solve.
  */
+@SingleIn(AppScope::class)
+@Inject
 class HttpLogStore(private val sharedPreferences: SharedPreferences) {
 
     private val _entries = MutableStateFlow<List<HttpLogEntry>>(emptyList())

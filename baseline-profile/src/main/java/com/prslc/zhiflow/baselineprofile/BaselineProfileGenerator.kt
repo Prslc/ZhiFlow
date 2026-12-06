@@ -35,7 +35,7 @@ private const val POLL_MS = 100L
  * page, to another tab.
  *
  * The runner force-stops the app before every iteration, so every run starts cold and records what
- * the journey actually executes: the Koin graph, the first composition, the session the
+ * the journey actually executes: the Metro graph, the first composition, the session the
  * interceptor waits for, the first page of the feed, three swipes of it, a content page's parse
  * and draw while it is swiped, and the profile tab drawing itself for the first time.
  *

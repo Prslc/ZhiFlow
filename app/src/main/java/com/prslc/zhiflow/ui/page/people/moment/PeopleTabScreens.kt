@@ -9,7 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.prslc.zhiflow.core.utils.compose.shouldLoadMore
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun PeopleTabContent(
@@ -44,15 +44,15 @@ fun PeopleTabContent(
 
 @Composable
 @NonRestartableComposable
-fun PeoplePostsTab(urlToken: String, vm: PostsViewModel = koinViewModel()) =
+fun PeoplePostsTab(urlToken: String, vm: PostsViewModel = metroViewModel()) =
     PeopleTabContent(urlToken, vm)
 
 @Composable
 @NonRestartableComposable
-fun PeopleActivitiesTab(urlToken: String, vm: ActivitiesViewModel = koinViewModel()) =
+fun PeopleActivitiesTab(urlToken: String, vm: ActivitiesViewModel = metroViewModel()) =
     PeopleTabContent(urlToken, vm)
 
 @Composable
 @NonRestartableComposable
-fun PeopleUpvotesTab(urlToken: String, vm: UpvotesViewModel = koinViewModel()) =
+fun PeopleUpvotesTab(urlToken: String, vm: UpvotesViewModel = metroViewModel()) =
     PeopleTabContent(urlToken, vm)

@@ -43,7 +43,7 @@ import com.prslc.zhiflow.ui.component.preference.SettingsGroup
 import com.prslc.zhiflow.ui.component.preference.SettingsGroupScope
 import com.prslc.zhiflow.ui.component.preference.SettingsNavRow
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /** 1dp between items lets the page background through, which reads as the group's hairline. */
 private val GroupHairline = 1.dp
@@ -57,7 +57,7 @@ fun ProfileScreen(
     onNavigateToCollections: () -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ProfileViewModel = koinViewModel(),
+    viewModel: ProfileViewModel = metroViewModel(),
 ) {
     val uiState = viewModel.uiState
     val user = uiState.user

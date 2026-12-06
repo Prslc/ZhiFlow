@@ -6,6 +6,9 @@ import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.core.network.safeExecute
 import com.prslc.zhiflow.data.model.notification.ZhihuMessagePage
 import com.prslc.zhiflow.data.model.notification.ZhihuNotificationTimeline
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.RequestBody
@@ -14,6 +17,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 /**
  * Service handling notifications: the message page, the lists it opens, and what has been read.
  */
+@SingleIn(AppScope::class)
+@Inject
 class NotificationService(private val api: ApiClient) {
 
     /**

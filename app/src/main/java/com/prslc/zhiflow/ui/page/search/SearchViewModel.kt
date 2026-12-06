@@ -18,6 +18,10 @@ import com.prslc.zhiflow.data.dto.SearchItemDto
 import com.prslc.zhiflow.data.dto.SuggestedQueryDto
 import com.prslc.zhiflow.data.model.search.SearchTab
 import com.prslc.zhiflow.data.repository.SearchRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +31,9 @@ import kotlin.time.Duration.Companion.milliseconds
 /** How long the box waits after the last keystroke before asking for suggestions. */
 private val SUGGEST_DEBOUNCE_MS = 250.milliseconds
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class SearchViewModel(
     private val repository: SearchRepository,
     settingsStore: SettingsStore,

@@ -16,6 +16,11 @@ import com.prslc.zhiflow.data.model.moment.ComponentCard
 import com.prslc.zhiflow.data.model.moment.MomentsFeedItem
 import com.prslc.zhiflow.data.model.moment.MomentsPage
 import com.prslc.zhiflow.data.repository.MomentRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
 open class MomentViewModel<T>(
@@ -110,6 +115,9 @@ open class MomentViewModel<T>(
     }
 }
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
+@Inject
 class PostsViewModel(repository: MomentRepository) :
     MomentViewModel<ComponentCard>(
         tabKeyPrefix = "post",
@@ -118,6 +126,9 @@ class PostsViewModel(repository: MomentRepository) :
         toItemState = { it.toDto() },
     )
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
+@Inject
 class ActivitiesViewModel(repository: MomentRepository) :
     MomentViewModel<MomentsFeedItem>(
         tabKeyPrefix = "activity",
@@ -126,6 +137,9 @@ class ActivitiesViewModel(repository: MomentRepository) :
         toItemState = { it.toDto() },
     )
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
+@Inject
 class UpvotesViewModel(repository: MomentRepository) :
     MomentViewModel<MomentsFeedItem>(
         tabKeyPrefix = "upvote",

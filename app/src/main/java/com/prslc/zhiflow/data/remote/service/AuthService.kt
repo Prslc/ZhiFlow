@@ -12,10 +12,15 @@ import com.prslc.zhiflow.data.model.account.Captcha
 import com.prslc.zhiflow.data.model.account.GuestDevice
 import com.prslc.zhiflow.data.model.account.GuestToken
 import com.prslc.zhiflow.data.remote.AuthForm
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.FormBody
 import okhttp3.Request
 
 /** Service for obtaining and dropping a session. */
+@SingleIn(AppScope::class)
+@Inject
 class AuthService(private val api: ApiClient) {
 
     /**

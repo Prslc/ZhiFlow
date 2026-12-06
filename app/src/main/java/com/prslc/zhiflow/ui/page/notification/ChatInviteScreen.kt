@@ -39,7 +39,7 @@ import com.prslc.zhiflow.ui.component.common.PersonRow
 import com.prslc.zhiflow.ui.component.common.pagingFooter
 import com.prslc.zhiflow.ui.navigation.CHAT_SOURCE_SEED
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /**
  * Who a conversation can be started with: a box to name someone in, and the people the server
@@ -56,7 +56,7 @@ import org.koin.androidx.compose.koinViewModel
 fun ChatInviteScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ChatInviteViewModel = koinViewModel(),
+    viewModel: ChatInviteViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     val uiState = viewModel.uiState

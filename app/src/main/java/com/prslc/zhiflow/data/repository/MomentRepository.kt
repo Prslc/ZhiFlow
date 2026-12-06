@@ -3,7 +3,12 @@ package com.prslc.zhiflow.data.repository
 import com.prslc.zhiflow.data.model.moment.MomentsFeedResponse
 import com.prslc.zhiflow.data.model.moment.MomentsResponse
 import com.prslc.zhiflow.data.remote.service.MomentService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
+@SingleIn(AppScope::class)
+@Inject
 class MomentRepository(private val service: MomentService) {
 
     /**

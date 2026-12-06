@@ -46,7 +46,6 @@ import com.prslc.zhiflow.ui.component.preference.SettingsGroup
 import com.prslc.zhiflow.ui.component.preference.SettingsNavRow
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
 
 /** Where the app's source lives — what a tap on the row below opens. */
 private const val SOURCE_URL = "https://github.com/Prslc/ZhiFlow"
@@ -60,12 +59,12 @@ private const val DEVELOPER_TAPS = 7
  */
 @Composable
 fun AboutScreen(
+    settingsStore: SettingsStore,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val navigator = LocalNavigator.current
     val uriHandler = LocalUriHandler.current
-    val settingsStore = koinInject<SettingsStore>()
     val developerUnlocked by settingsStore.developerUnlocked.collectAsStateWithLifecycle()
     var taps by remember { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }

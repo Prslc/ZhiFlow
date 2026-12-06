@@ -7,6 +7,9 @@ import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.core.network.safeExecute
 import com.prslc.zhiflow.data.model.column.ZhihuColumn
 import com.prslc.zhiflow.data.model.column.ZhihuColumnItems
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -23,6 +26,8 @@ private const val PAGE_SIZE = "10"
  * The three endpoints behind this are spread over two hosts and two prefixes, and the follow action
  * is a `PUT` where the same idea on a person is a `POST` — none of which follows from the others.
  */
+@SingleIn(AppScope::class)
+@Inject
 class ColumnService(private val api: ApiClient) {
 
     /**

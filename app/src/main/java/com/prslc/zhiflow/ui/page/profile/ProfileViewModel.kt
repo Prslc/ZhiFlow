@@ -11,8 +11,15 @@ import com.prslc.zhiflow.core.exception.onApiFailure
 import com.prslc.zhiflow.core.network.CredentialStore
 import com.prslc.zhiflow.data.model.user.ZhihuUser
 import com.prslc.zhiflow.data.repository.UserRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class ProfileViewModel(
     private val repository: UserRepository,
     private val credentialStore: CredentialStore,

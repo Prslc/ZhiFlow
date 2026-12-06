@@ -3,12 +3,17 @@ package com.prslc.zhiflow.core.preference
 import android.app.LocaleManager
 import android.content.Context
 import android.os.LocaleList
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /**
  * [LanguageStore] over the platform's own per-app language.
  *
- * @param context Used to reach [LocaleManager]; Koin supplies the application's own.
+ * @param context The application context used to reach [LocaleManager].
  */
+@SingleIn(AppScope::class)
+@Inject
 class LanguageStoreImpl(private val context: Context) : LanguageStore {
 
     override val language: AppLanguage

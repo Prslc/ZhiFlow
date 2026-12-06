@@ -10,11 +10,18 @@ import androidx.lifecycle.viewModelScope
 import com.prslc.zhiflow.core.exception.ApiException
 import com.prslc.zhiflow.core.exception.onApiFailure
 import com.prslc.zhiflow.data.repository.AuthRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
     enum class Method { CODE, PASSWORD }

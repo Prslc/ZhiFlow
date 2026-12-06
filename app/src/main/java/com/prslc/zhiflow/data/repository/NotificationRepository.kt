@@ -10,6 +10,9 @@ import com.prslc.zhiflow.data.mapper.toDto
 import com.prslc.zhiflow.data.mapper.toItems
 import com.prslc.zhiflow.data.mapper.toThreads
 import com.prslc.zhiflow.data.remote.service.NotificationService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /** The message page: what it offers a way into, and how much of it is unread. */
 data class MessagePageResult(
@@ -25,6 +28,8 @@ data class NotificationListResult(
     val nextPageUrl: String?,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class NotificationRepository(private val service: NotificationService) {
 
     /**

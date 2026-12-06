@@ -55,15 +55,14 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.prslc.zhiflow.core.exception.uiMessage
-import com.prslc.zhiflow.core.preference.SettingsStore
 import com.prslc.zhiflow.core.preference.ThemeMode
 import com.prslc.zhiflow.core.utils.compose.BarCollapseDistance
 import com.prslc.zhiflow.core.utils.compose.rememberHideOnScroll
 import com.prslc.zhiflow.core.utils.formatCount
 import com.prslc.zhiflow.data.dto.UnreadSummaryDto
-import com.prslc.zhiflow.data.session.SessionManager
 import com.prslc.zhiflow.ui.component.LocalDataSaver
 import com.prslc.zhiflow.ui.component.widget.ImageLightboxHost
+import com.prslc.zhiflow.ui.component.widget.LocalImageLightboxController
 import com.prslc.zhiflow.ui.navigation.HomeTab
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.navigation.MessageTab
@@ -79,20 +78,22 @@ import com.prslc.zhiflow.ui.page.notification.MessageScreen
 import com.prslc.zhiflow.ui.page.notification.MessageViewModel
 import com.prslc.zhiflow.ui.page.profile.ProfileScreen
 import com.prslc.zhiflow.ui.theme.ZhiFlowTheme
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 
-class MainActivity : ComponentActivity(), KoinComponent {
-
-    private val sessionManager: SessionManager by inject()
-    private val settingsStore: SettingsStore by inject()
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        val appGraph = (application as Application).appGraph
+        val settingsStore = appGraph.settingsStore
+        val sessionManager = appGraph.sessionManager
+        val viewModelFactory = appGraph.metroViewModelFactory
+        val lightbox = appGraph.imageLightboxController
+        val blockedContent = appGraph.blockedContent
         setContent {
             val themeMode by settingsStore.themeMode.collectAsStateWithLifecycle()
             val dataSaver by settingsStore.dataSaver.collectAsStateWithLifecycle()
@@ -134,8 +135,12 @@ class MainActivity : ComponentActivity(), KoinComponent {
                         }
                     }
 
-                    val imagesSetting = LocalDataSaver provides dataSaver
-                    CompositionLocalProvider(LocalNavigator provides navigator, imagesSetting) {
+                    CompositionLocalProvider(
+                        LocalNavigator provides navigator,
+                        LocalDataSaver provides dataSaver,
+                        LocalMetroViewModelFactory provides viewModelFactory,
+                        LocalImageLightboxController provides lightbox,
+                    ) {
                         NavDisplay(
                             backStack = backStack,
                             onBack = navigator::goBack,
@@ -189,7 +194,7 @@ class MainActivity : ComponentActivity(), KoinComponent {
                                 )
                                 enter togetherWith exit
                             },
-                            entryProvider = contentGraph(navigator = navigator),
+                            entryProvider = contentGraph(navigator, settingsStore, blockedContent),
                         )
                         ImageLightboxHost()
                     }
@@ -230,8 +235,8 @@ private fun UnreadBadge(unread: UnreadSummaryDto?) {
 fun MainScreen(modifier: Modifier = Modifier) {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
-    val feedViewModel: FeedViewModel = koinViewModel()
-    val messageViewModel: MessageViewModel = koinViewModel()
+    val feedViewModel: FeedViewModel = metroViewModel()
+    val messageViewModel: MessageViewModel = metroViewModel()
 
     // The tab's badge is drawn whether or not the page has ever been shown, so the count is fetched
     // from here rather than from the page.

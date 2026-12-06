@@ -3,7 +3,12 @@ package com.prslc.zhiflow.data.repository
 import com.prslc.zhiflow.data.model.content.QuestionDetail
 import com.prslc.zhiflow.data.model.feed.QuestionFeedResponse
 import com.prslc.zhiflow.data.remote.service.QuestionService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
+@SingleIn(AppScope::class)
+@Inject
 class QuestionRepository(private val service: QuestionService) {
 
     /**

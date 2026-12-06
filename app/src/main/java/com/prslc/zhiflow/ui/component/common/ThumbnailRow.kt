@@ -26,12 +26,11 @@ import coil3.compose.AsyncImage
 import com.prslc.zhiflow.data.dto.ImageData
 import com.prslc.zhiflow.data.model.content.ZhihuImage
 import com.prslc.zhiflow.ui.component.LocalDataSaver
-import com.prslc.zhiflow.ui.component.widget.ImageLightboxController
 import com.prslc.zhiflow.ui.component.widget.LightboxItem
+import com.prslc.zhiflow.ui.component.widget.LocalImageLightboxController
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleImages
-import org.koin.compose.koinInject
 
 /** Display-layer adapter for the lightbox: a thumbnail only carries a single url. */
 private fun ImageData.toZhihuImage(): ZhihuImage = ZhihuImage(
@@ -63,7 +62,7 @@ fun ThumbnailRow(
 ) {
     if (images.isEmpty()) return
 
-    val lightbox = koinInject<ImageLightboxController>()
+    val lightbox = LocalImageLightboxController.current
     val lightboxItems = remember(images) { images.map { LightboxItem.Image(it.toZhihuImage()) } }
 
     Row(

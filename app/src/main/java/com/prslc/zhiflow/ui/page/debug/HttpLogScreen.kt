@@ -49,10 +49,10 @@ import com.prslc.zhiflow.core.network.HttpLogEntry
 import com.prslc.zhiflow.core.utils.platform.rememberCopyTextToClipboard
 import com.prslc.zhiflow.ui.component.common.BadgeLabel
 import com.prslc.zhiflow.ui.component.common.EmptyView
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import org.koin.androidx.compose.koinViewModel
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -64,7 +64,7 @@ private const val SUMMARY_MAX_CHARS = 120
 fun HttpLogScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HttpLogViewModel = koinViewModel(),
+    viewModel: HttpLogViewModel = metroViewModel(),
 ) {
     val entries = viewModel.entries
 

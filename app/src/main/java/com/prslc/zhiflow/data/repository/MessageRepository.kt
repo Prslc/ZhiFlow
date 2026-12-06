@@ -7,6 +7,9 @@ import com.prslc.zhiflow.data.mapper.toDto
 import com.prslc.zhiflow.data.mapper.toMessages
 import com.prslc.zhiflow.data.mapper.toPeer
 import com.prslc.zhiflow.data.remote.service.MessageService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /** One page of a conversation, with the cursor for the page of older messages after it. */
 data class ConversationResult(
@@ -15,6 +18,8 @@ data class ConversationResult(
     val isEnd: Boolean,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class MessageRepository(private val service: MessageService) {
 
     /**

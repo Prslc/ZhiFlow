@@ -11,7 +11,12 @@ import com.prslc.zhiflow.data.model.feedback.ContentTagList
 import com.prslc.zhiflow.data.model.feedback.DELIVER_NORMAL
 import com.prslc.zhiflow.data.model.feedback.SCENE_RECOMMEND
 import com.prslc.zhiflow.data.remote.service.FeedbackService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
+@SingleIn(AppScope::class)
+@Inject
 class FeedbackRepository(private val service: FeedbackService) {
 
     /**

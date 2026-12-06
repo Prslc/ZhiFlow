@@ -7,6 +7,9 @@ import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.core.network.safeExecute
 import com.prslc.zhiflow.data.model.user.ZhihuPeoplePage
 import com.prslc.zhiflow.data.model.user.ZhihuUser
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -14,6 +17,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 /**
  * Service for retrieving user profile information and social data.
  */
+@SingleIn(AppScope::class)
+@Inject
 class UserService(private val api: ApiClient) {
 
     /**

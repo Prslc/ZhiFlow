@@ -7,6 +7,9 @@ import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.user.CollectionResponse
 import com.prslc.zhiflow.data.remote.service.CollectionService
 import com.prslc.zhiflow.data.session.UserSession
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Domain result for paginated collection contents.
@@ -16,6 +19,8 @@ data class CollectionContentsResult(
     val nextPageUrl: String?,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class CollectionRepository(
     private val service: CollectionService,
     private val session: UserSession,

@@ -57,9 +57,9 @@ import com.prslc.zhiflow.ui.page.people.moment.PeopleActivitiesTab
 import com.prslc.zhiflow.ui.page.people.moment.PeoplePostsTab
 import com.prslc.zhiflow.ui.page.people.moment.PeopleUpvotesTab
 import com.prslc.zhiflow.ui.theme.LocalIsDarkTheme
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -83,7 +83,7 @@ fun PeopleScreen(
     urlToken: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: PeopleViewModel = koinViewModel(),
+    viewModel: PeopleViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     val uiState = viewModel.uiState

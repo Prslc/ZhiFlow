@@ -51,7 +51,7 @@ import com.prslc.zhiflow.ui.component.common.rememberActionErrorHost
 import com.prslc.zhiflow.ui.navigation.FeedbackBlockList
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /**
  * Picks the topics and keywords to filter out. Submitting sends the page's whole state,
@@ -64,7 +64,7 @@ fun FeedbackBlockListScreen(
     onBlocked: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: FeedbackBlockListViewModel = koinViewModel(),
+    viewModel: FeedbackBlockListViewModel = metroViewModel(),
 ) {
     val state = viewModel.uiState
     val loadError = state.loadError

@@ -65,7 +65,7 @@ import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleCollectionItem
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 private val CoverShape = RoundedCornerShape(6.dp)
 
@@ -74,7 +74,7 @@ private val CoverShape = RoundedCornerShape(6.dp)
 fun CollectionContentsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: CollectionContentsViewModel = koinViewModel(),
+    viewModel: CollectionContentsViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
 

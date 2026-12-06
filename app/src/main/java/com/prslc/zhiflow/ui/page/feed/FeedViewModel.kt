@@ -14,8 +14,15 @@ import com.prslc.zhiflow.data.dto.FeedDto
 import com.prslc.zhiflow.data.dto.FeedbackAction
 import com.prslc.zhiflow.data.repository.FeedRepository
 import com.prslc.zhiflow.data.repository.FeedbackRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class FeedViewModel(
     private val repository: FeedRepository,
     private val feedbackRepository: FeedbackRepository,

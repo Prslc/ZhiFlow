@@ -59,7 +59,7 @@ import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleNotificationDay
 import com.prslc.zhiflow.ui.preview.sampleNotificationEntry
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /**
  * One list of notifications: comments, votes, follows, or whatever else the server named.
@@ -79,7 +79,7 @@ fun NotificationCategoryScreen(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: NotificationCategoryViewModel = koinViewModel(),
+    viewModel: NotificationCategoryViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     val uiState = viewModel.uiState

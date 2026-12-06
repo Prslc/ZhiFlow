@@ -59,14 +59,14 @@ import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleHotQueries
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun SearchScreen(
     tab: SearchTab,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: SearchViewModel = koinViewModel(),
+    viewModel: SearchViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     val focusManager = LocalFocusManager.current

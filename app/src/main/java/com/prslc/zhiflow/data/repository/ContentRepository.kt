@@ -4,7 +4,12 @@ import com.prslc.zhiflow.data.model.content.ZhihuAnswer
 import com.prslc.zhiflow.data.model.content.ZhihuArticle
 import com.prslc.zhiflow.data.model.content.ZhihuPin
 import com.prslc.zhiflow.data.remote.service.ContentService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
+@SingleIn(AppScope::class)
+@Inject
 class ContentRepository(private val service: ContentService) {
 
     /**

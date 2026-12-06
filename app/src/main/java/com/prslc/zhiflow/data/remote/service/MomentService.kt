@@ -5,11 +5,16 @@ import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.core.network.urlOrApiUrl
 import com.prslc.zhiflow.data.model.moment.MomentsFeedResponse
 import com.prslc.zhiflow.data.model.moment.MomentsResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.Request
 
 /**
  * Service handling moment-related API requests using OkHttp.
  */
+@SingleIn(AppScope::class)
+@Inject
 class MomentService(private val api: ApiClient) {
 
     /**

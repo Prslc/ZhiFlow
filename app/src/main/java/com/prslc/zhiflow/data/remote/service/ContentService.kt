@@ -7,6 +7,9 @@ import com.prslc.zhiflow.data.model.content.ZhihuAnswer
 import com.prslc.zhiflow.data.model.content.ZhihuArticle
 import com.prslc.zhiflow.data.model.content.ZhihuContent
 import com.prslc.zhiflow.data.model.content.ZhihuPin
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.Request
 
 /**
@@ -15,6 +18,8 @@ import okhttp3.Request
  * This service leverages reified generics to handle polymorphic content types
  * like Answers, Articles, and Pins within a unified fetch logic.
  */
+@SingleIn(AppScope::class)
+@Inject
 class ContentService(private val api: ApiClient) {
 
     /**

@@ -1,6 +1,9 @@
 package com.prslc.zhiflow.core.network
 
 import com.prslc.zhiflow.core.network.HeaderProvider.zse96
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.json.Json
 import okhttp3.CookieJar
 import okhttp3.OkHttpClient
@@ -19,6 +22,8 @@ import java.util.concurrent.TimeUnit
  * jar owns those, and OkHttp replaces an explicitly set header with what the jar returns, so a
  * second source would be a way to be silently wrong rather than a belt to go with braces.
  */
+@SingleIn(AppScope::class)
+@Inject
 class HttpClientProvider(
     private val credentialStore: CredentialStore,
     cookieJar: CookieJar,

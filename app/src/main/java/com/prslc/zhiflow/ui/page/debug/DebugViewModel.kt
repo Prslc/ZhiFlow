@@ -7,7 +7,14 @@ import androidx.lifecycle.ViewModel
 import com.prslc.zhiflow.core.network.CredentialStore
 import com.prslc.zhiflow.core.network.HttpLogStore
 import com.prslc.zhiflow.core.preference.SettingsStore
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class DebugViewModel(
     private val credentialStore: CredentialStore,
     private val httpLogStore: HttpLogStore,

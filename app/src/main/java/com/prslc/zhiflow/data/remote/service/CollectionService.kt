@@ -8,6 +8,9 @@ import com.prslc.zhiflow.core.network.safeExecute
 import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.user.CollectionContentsResponse
 import com.prslc.zhiflow.data.model.user.CollectionResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
@@ -15,6 +18,8 @@ import okhttp3.Request
 /**
  * Service managing user collections (folders) and content categorization.
  */
+@SingleIn(AppScope::class)
+@Inject
 class CollectionService(private val api: ApiClient) {
 
     /**

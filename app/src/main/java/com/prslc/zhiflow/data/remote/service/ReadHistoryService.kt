@@ -4,9 +4,14 @@ import com.prslc.zhiflow.core.network.ApiClient
 import com.prslc.zhiflow.core.network.BASE_URL
 import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.data.model.user.ReadHistoryResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
 
+@SingleIn(AppScope::class)
+@Inject
 class ReadHistoryService(private val api: ApiClient) {
 
     /**

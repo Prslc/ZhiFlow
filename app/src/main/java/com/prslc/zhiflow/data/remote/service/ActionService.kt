@@ -9,6 +9,9 @@ import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.content.SegmentLikeTarget
 import com.prslc.zhiflow.data.model.content.SegmentReactionResponse
 import com.prslc.zhiflow.data.model.user.ReadHistoryRequest
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.MediaType.Companion.toMediaType
@@ -18,6 +21,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 /**
  * Service for handling user interactions such as voting and history tracking.
  */
+@SingleIn(AppScope::class)
+@Inject
 class ActionService(private val api: ApiClient) {
 
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()

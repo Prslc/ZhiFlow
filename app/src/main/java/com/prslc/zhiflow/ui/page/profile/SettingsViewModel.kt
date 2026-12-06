@@ -16,6 +16,10 @@ import com.prslc.zhiflow.core.preference.LanguageStore
 import com.prslc.zhiflow.core.preference.SettingsStore
 import com.prslc.zhiflow.core.preference.ThemeMode
 import com.prslc.zhiflow.data.repository.AuthRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -37,6 +41,9 @@ import kotlinx.coroutines.withContext
  * @param credentialStore Where the session is kept, read for whether anyone is signed in.
  * @param authRepository What the sign-out is done through.
  */
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class SettingsViewModel(
     private val imageLoader: ImageLoader,
     private val settingsStore: SettingsStore,

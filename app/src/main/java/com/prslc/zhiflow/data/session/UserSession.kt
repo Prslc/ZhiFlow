@@ -4,6 +4,9 @@ import com.prslc.zhiflow.core.exception.ApiException
 import com.prslc.zhiflow.core.network.CredentialStore
 import com.prslc.zhiflow.core.network.Credentials
 import com.prslc.zhiflow.data.remote.service.UserService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -15,6 +18,8 @@ import kotlinx.coroutines.sync.withLock
  * login, a drop to guest, or a sign-out invalidates it by changing the token, and no caller has
  * to remember to say that it should. Failures are never cached, so a later call can retry.
  */
+@SingleIn(AppScope::class)
+@Inject
 class UserSession(
     private val userService: UserService,
     private val credentialStore: CredentialStore,

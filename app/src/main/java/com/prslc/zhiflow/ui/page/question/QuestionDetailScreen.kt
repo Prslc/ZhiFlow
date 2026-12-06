@@ -80,21 +80,20 @@ import com.prslc.zhiflow.ui.component.common.QuestionStats
 import com.prslc.zhiflow.ui.component.common.pagingFooter
 import com.prslc.zhiflow.ui.component.richtext.component.ImageComponent
 import com.prslc.zhiflow.ui.component.richtext.withThemeSpans
-import com.prslc.zhiflow.ui.component.widget.ImageLightboxController
 import com.prslc.zhiflow.ui.component.widget.LightboxItem
+import com.prslc.zhiflow.ui.component.widget.LocalImageLightboxController
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleTopics
-import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun QuestionDetailScreen(
     id: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: QuestionViewModel = koinViewModel(),
+    viewModel: QuestionViewModel = metroViewModel(),
 ) {
     val uiState = viewModel.uiState
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -160,7 +159,7 @@ private fun QuestionContentList(
     modifier: Modifier = Modifier,
 ) {
     val navigator = LocalNavigator.current
-    val lightbox = koinInject<ImageLightboxController>()
+    val lightbox = LocalImageLightboxController.current
     val onImageClick: (ZhihuImage) -> Unit = { tapped ->
         val lightboxItems = state.elements.filterIsInstance<DetailElement.Image>()
             .map { LightboxItem.Image(it.image) }

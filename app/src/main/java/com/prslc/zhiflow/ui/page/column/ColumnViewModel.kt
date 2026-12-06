@@ -17,6 +17,10 @@ import com.prslc.zhiflow.data.model.user.ReadHistoryRequest
 import com.prslc.zhiflow.data.repository.ActionRepository
 import com.prslc.zhiflow.data.repository.ColumnRepository
 import com.prslc.zhiflow.data.repository.UserRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -24,6 +28,9 @@ import kotlinx.coroutines.launch
 private const val COLUMN_CONTENT_TYPE = "column"
 
 /** One column: what it is, and the articles it holds, from the newest. */
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class ColumnViewModel(
     private val repository: ColumnRepository,
     private val userRepository: UserRepository,

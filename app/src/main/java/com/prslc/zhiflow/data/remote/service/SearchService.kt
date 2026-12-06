@@ -7,6 +7,9 @@ import com.prslc.zhiflow.data.model.search.ZhihuPresetWordsResponse
 import com.prslc.zhiflow.data.model.search.ZhihuSearchResponse
 import com.prslc.zhiflow.data.model.search.ZhihuSuggestResponse
 import com.prslc.zhiflow.data.model.search.ZhihuSuggestedQueryResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
@@ -18,6 +21,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
  * The whole search runs against `search_v3`, one endpoint shared by every result tab; which kinds
  * of card come back is decided by `t`. The other three calls here feed the search box itself.
  */
+@SingleIn(AppScope::class)
+@Inject
 class SearchService(private val api: ApiClient) {
 
     /**

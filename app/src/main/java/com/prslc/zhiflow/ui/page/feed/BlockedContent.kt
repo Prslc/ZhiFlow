@@ -1,5 +1,8 @@
 package com.prslc.zhiflow.ui.page.feed
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -9,6 +12,8 @@ import kotlinx.coroutines.flow.asSharedFlow
  *
  * The block-list page is a destination of its own, so it cannot reach the feed's ViewModel.
  */
+@SingleIn(AppScope::class)
+@Inject
 class BlockedContent {
 
     private val _blocked = MutableSharedFlow<String>(extraBufferCapacity = 8)

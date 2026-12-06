@@ -4,6 +4,9 @@ import com.prslc.zhiflow.core.exception.mapOffMain
 import com.prslc.zhiflow.data.dto.ReadHistoryDto
 import com.prslc.zhiflow.data.mapper.toDto
 import com.prslc.zhiflow.data.remote.service.ReadHistoryService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 data class ReadHistoryResult(
     val items: List<ReadHistoryDto>,
@@ -12,6 +15,8 @@ data class ReadHistoryResult(
     val totals: Int,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class ReadHistoryRepository(private val service: ReadHistoryService) {
 
     /**

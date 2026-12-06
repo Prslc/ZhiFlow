@@ -12,8 +12,15 @@ import com.prslc.zhiflow.core.exception.onApiFailure
 import com.prslc.zhiflow.core.utils.compose.withPage
 import com.prslc.zhiflow.data.dto.NotificationItemDto
 import com.prslc.zhiflow.data.repository.NotificationRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class NotificationCategoryViewModel(
     private val repository: NotificationRepository,
 ) : ViewModel() {

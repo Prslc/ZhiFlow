@@ -12,6 +12,10 @@ import com.prslc.zhiflow.core.exception.onApiFailure
 import com.prslc.zhiflow.core.utils.compose.withPage
 import com.prslc.zhiflow.data.dto.ReadHistoryDto
 import com.prslc.zhiflow.data.repository.ReadHistoryRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
 sealed interface HistoryListItem {
@@ -42,6 +46,9 @@ sealed interface HistoryListItem {
 private val ReadHistoryDto.identity: String
     get() = contentToken?.takeIf { it.isNotBlank() } ?: "q_${questionToken.orEmpty()}-$readTime"
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class ReadHistoryViewModel(
     private val repository: ReadHistoryRepository,
 ) : ViewModel() {

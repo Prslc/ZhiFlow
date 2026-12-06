@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import com.prslc.zhiflow.MainScreen
+import com.prslc.zhiflow.core.preference.SettingsStore
 import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.search.SearchTab
 import com.prslc.zhiflow.data.model.user.PeopleListKind
@@ -28,7 +29,6 @@ import com.prslc.zhiflow.ui.page.profile.ReadingSettingsScreen
 import com.prslc.zhiflow.ui.page.profile.SettingsScreen
 import com.prslc.zhiflow.ui.page.question.QuestionDetailScreen
 import com.prslc.zhiflow.ui.page.search.SearchScreen
-import org.koin.compose.koinInject
 
 /**
  * What each visit draws.
@@ -40,6 +40,8 @@ import org.koin.compose.koinInject
  */
 fun contentGraph(
     navigator: Navigator,
+    settingsStore: SettingsStore,
+    blockedContent: BlockedContent,
 ): (NavKey) -> NavEntry<NavKey> = { key ->
     val visit = key as NavVisit
 
@@ -118,6 +120,7 @@ fun contentGraph(
 
         About -> screen {
             AboutScreen(
+                settingsStore = settingsStore,
                 onBack = navigator::goBack,
             )
         }
@@ -192,7 +195,6 @@ fun contentGraph(
         }
 
         is FeedbackBlockList -> screen {
-            val blockedContent: BlockedContent = koinInject()
             FeedbackBlockListScreen(
                 route = route,
                 onBlocked = { contentId ->

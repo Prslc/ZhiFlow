@@ -34,7 +34,7 @@ import com.prslc.zhiflow.ui.component.common.LoadingView
 import com.prslc.zhiflow.ui.component.common.PersonRow
 import com.prslc.zhiflow.ui.component.common.pagingFooter
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /**
  * The people an account follows, or the people following it — one list, one page.
@@ -51,7 +51,7 @@ fun PeopleListScreen(
     kind: PeopleListKind,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: PeopleListViewModel = koinViewModel(),
+    viewModel: PeopleListViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     LaunchedEffect(userId, kind) { viewModel.loadIfEmpty(userId, kind) }

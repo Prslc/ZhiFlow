@@ -4,6 +4,9 @@ import com.prslc.zhiflow.core.exception.mapOffMain
 import com.prslc.zhiflow.data.dto.FeedDto
 import com.prslc.zhiflow.data.mapper.toDto
 import com.prslc.zhiflow.data.remote.service.FeedService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 data class FeedResult(
     val items: List<FeedDto>,
@@ -12,6 +15,8 @@ data class FeedResult(
     val isEnd: Boolean,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class FeedRepository(private val service: FeedService) {
 
     /**

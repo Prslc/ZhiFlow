@@ -14,6 +14,10 @@ import com.prslc.zhiflow.data.dto.PersonDto
 import com.prslc.zhiflow.data.model.user.PeopleListKind
 import com.prslc.zhiflow.data.repository.SearchRepository
 import com.prslc.zhiflow.data.repository.UserRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -22,6 +26,9 @@ import kotlin.time.Duration.Companion.milliseconds
 /** How long the box waits after the last keystroke before asking the server who was named. */
 private val SEARCH_DEBOUNCE_MS = 300.milliseconds
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class ChatInviteViewModel(
     private val searchRepository: SearchRepository,
     private val userRepository: UserRepository,

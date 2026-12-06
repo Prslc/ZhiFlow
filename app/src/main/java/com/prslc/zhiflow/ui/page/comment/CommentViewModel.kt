@@ -19,6 +19,10 @@ import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.content.SegmentLikeTarget
 import com.prslc.zhiflow.data.model.content.ZhihuContent
 import com.prslc.zhiflow.data.repository.CommentRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -73,6 +77,9 @@ sealed interface CommentUiEvent {
     ) : CommentUiEvent
 }
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class CommentViewModel(private val repository: CommentRepository) : ViewModel() {
 
     @Stable

@@ -40,7 +40,7 @@ import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.ui.component.common.LoadMoreErrorItem
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /**
  * The picker a reader saves content into: it loads the collections they own, lets them tick and
@@ -67,7 +67,7 @@ fun CollectionDialog(
     onDismissRequest: () -> Unit,
     onResult: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: CollectionDialogViewModel = koinViewModel(),
+    viewModel: CollectionDialogViewModel = metroViewModel(),
 ) {
     val haptic = LocalHapticFeedback.current
 

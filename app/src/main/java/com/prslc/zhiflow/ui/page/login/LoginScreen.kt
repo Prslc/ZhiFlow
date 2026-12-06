@@ -60,7 +60,7 @@ import com.prslc.zhiflow.R
 import com.prslc.zhiflow.core.exception.uiMessage
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /* Rhythm: 24dp between the brand block and the form, then 16dp between form
  * rows, so the eye reads "who this is" then "one thing to fill in" rather than
@@ -79,7 +79,7 @@ private val FieldHeight = 56.dp
 fun LoginScreen(
     onSignedIn: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: LoginViewModel = koinViewModel(),
+    viewModel: LoginViewModel = metroViewModel(),
 ) {
     val context = LocalContext.current
     val actionError = viewModel.actionError

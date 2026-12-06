@@ -18,6 +18,10 @@ import com.prslc.zhiflow.data.model.content.QuestionDetail
 import com.prslc.zhiflow.data.remote.parser.QuestionParser
 import com.prslc.zhiflow.data.remote.parser.model.DetailElement
 import com.prslc.zhiflow.data.repository.QuestionRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -29,6 +33,9 @@ sealed interface QuestionUiEvent {
     data class LoadMore(val id: String) : QuestionUiEvent
 }
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class QuestionViewModel(private val repository: QuestionRepository) : ViewModel() {
 
     @Stable

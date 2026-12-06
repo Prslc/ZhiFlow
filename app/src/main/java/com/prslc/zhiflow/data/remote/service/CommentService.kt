@@ -10,6 +10,9 @@ import com.prslc.zhiflow.data.model.comment.CommentResponse
 import com.prslc.zhiflow.data.model.comment.ZhihuComment
 import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.content.SegmentLikeTarget
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -20,6 +23,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 /**
  * Service managing top-level and nested child comments for various content types.
  */
+@SingleIn(AppScope::class)
+@Inject
 class CommentService(private val api: ApiClient) {
 
     /**

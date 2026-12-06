@@ -15,8 +15,15 @@ import com.prslc.zhiflow.data.dto.MessageThreadDto
 import com.prslc.zhiflow.data.dto.NotificationCategoryDto
 import com.prslc.zhiflow.data.dto.UnreadSummaryDto
 import com.prslc.zhiflow.data.repository.NotificationRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class MessageViewModel(
     private val repository: NotificationRepository,
 ) : ViewModel() {

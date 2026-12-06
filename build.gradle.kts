@@ -4,5 +4,6 @@ plugins {
     alias(libs.plugins.android.test) apply false
     alias(libs.plugins.baselineprofile) apply false
     alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.metro) apply false
     alias(libs.plugins.licensee) apply false
 }

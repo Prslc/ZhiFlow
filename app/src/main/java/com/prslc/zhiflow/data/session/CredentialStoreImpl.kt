@@ -4,6 +4,9 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.prslc.zhiflow.core.network.CredentialStore
 import com.prslc.zhiflow.core.network.Credentials
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,6 +15,8 @@ import kotlinx.coroutines.flow.asStateFlow
  * [CredentialStore] over [SharedPreferences] — the same file the debug screen's other settings
  * live in, which is why [clear] removes named keys rather than the file.
  */
+@SingleIn(AppScope::class)
+@Inject
 class CredentialStoreImpl(private val sharedPreferences: SharedPreferences) : CredentialStore {
 
     // Seeded from what is stored rather than from an empty session: a collector that arrives

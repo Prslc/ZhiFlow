@@ -1,15 +1,24 @@
 package com.prslc.zhiflow.ui.component.widget
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import com.prslc.zhiflow.data.model.content.ZhihuImage
-import org.koin.compose.koinInject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import com.prslc.zhiflow.data.model.content.Formula as ZhihuFormula
+
+@SuppressLint("ComposeCompositionLocalUsage")
+internal val LocalImageLightboxController = staticCompositionLocalOf<ImageLightboxController> {
+    error("No ImageLightboxController provided")
+}
 
 /**
  * One picture the lightbox can show: an image, or a block formula. An inline formula is neither --
@@ -42,6 +51,8 @@ sealed interface LightboxItem {
  * [ImageLightboxHost] draws whatever it holds. A screen that shows pictures therefore holds no
  * lightbox state of its own.
  */
+@SingleIn(AppScope::class)
+@Inject
 class ImageLightboxController {
 
     @Immutable
@@ -103,7 +114,7 @@ class ImageLightboxController {
  */
 @Composable
 fun ImageLightboxHost(modifier: Modifier = Modifier) {
-    val controller = koinInject<ImageLightboxController>()
+    val controller = LocalImageLightboxController.current
     controller.state?.let { state ->
         ImageLightbox(
             items = state.items,
@@ -123,7 +134,7 @@ fun ImageLightboxHost(modifier: Modifier = Modifier) {
  */
 @Composable
 fun rememberSingleImageLightbox(url: String?): () -> Unit {
-    val controller = koinInject<ImageLightboxController>()
+    val controller = LocalImageLightboxController.current
     val image = remember(url) {
         url?.takeIf { it.isNotBlank() }?.let { nonBlank ->
             ZhihuImage(

@@ -2,6 +2,10 @@ package com.prslc.zhiflow.ui.page.profile
 
 import androidx.lifecycle.ViewModel
 import com.prslc.zhiflow.core.preference.SettingsStore
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -12,6 +16,9 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * @param settingsStore Where the choices are kept.
  */
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class ReadingSettingsViewModel(private val settingsStore: SettingsStore) : ViewModel() {
 
     /** Whether a content page draws its reading progress bar. */

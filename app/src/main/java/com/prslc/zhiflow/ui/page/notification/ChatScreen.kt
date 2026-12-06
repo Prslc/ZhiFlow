@@ -80,7 +80,7 @@ import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleMessages
 import com.prslc.zhiflow.ui.preview.samplePeer
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /** How long a silence has to be before the messages under it are stamped with the time. */
 private const val MARK_GAP = 5 * 60L
@@ -108,7 +108,7 @@ fun ChatScreen(
     sourceType: String?,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ChatViewModel = koinViewModel(),
+    viewModel: ChatViewModel = metroViewModel(),
 ) {
     val uiState = viewModel.uiState
     val messages = uiState.messages

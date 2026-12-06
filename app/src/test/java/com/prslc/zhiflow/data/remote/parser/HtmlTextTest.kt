@@ -22,9 +22,8 @@ import org.robolectric.annotation.Config
  * the title, the excerpt and the author's name all arrive with it inline. A field read as plain
  * text draws an italic nobody asked for, and an author's name is where that is least wanted.
  *
- * The plain [Application] is deliberate. Robolectric otherwise builds the app's own, whose
- * `onCreate` starts Koin and goes out for a session: a test of a text helper has no business doing
- * either, and the second test in the class would find Koin already started and fail on it.
+ * The plain [Application] keeps the text tests independent of the app startup, which loads JNI,
+ * creates the dependency graph and prefetches a guest session.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)

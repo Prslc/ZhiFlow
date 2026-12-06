@@ -61,7 +61,7 @@ import com.prslc.zhiflow.ui.preview.sampleReadHistory
 import com.prslc.zhiflow.ui.preview.sampleReadHistoryColumn
 import com.prslc.zhiflow.ui.preview.sampleReadHistoryQuestion
 import com.prslc.zhiflow.ui.preview.sampleReadHistoryVideo
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /**
  * The kinds of history whose entries carry a body of their own, and so an author, a summary and a
@@ -78,7 +78,7 @@ private val CoverShape = RoundedCornerShape(6.dp)
 fun ReadHistoryScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ReadHistoryViewModel = koinViewModel(),
+    viewModel: ReadHistoryViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     LaunchedEffect(Unit) { viewModel.loadIfEmpty() }

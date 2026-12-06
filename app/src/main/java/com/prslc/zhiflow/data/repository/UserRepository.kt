@@ -7,6 +7,9 @@ import com.prslc.zhiflow.data.model.user.PeopleListKind
 import com.prslc.zhiflow.data.model.user.ZhihuUser
 import com.prslc.zhiflow.data.remote.service.UserService
 import com.prslc.zhiflow.data.session.UserSession
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /** A page of an account's people: who it follows, or who follows it. */
 data class PeoplePageResult(
@@ -20,6 +23,8 @@ data class PeoplePageResult(
     val isEnd: Boolean,
 )
 
+@SingleIn(AppScope::class)
+@Inject
 class UserRepository(
     private val service: UserService,
     private val session: UserSession,

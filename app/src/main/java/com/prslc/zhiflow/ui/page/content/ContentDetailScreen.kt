@@ -77,8 +77,8 @@ import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleZhihuAnswer
 import com.prslc.zhiflow.ui.preview.sampleZhihuArticle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
 
 /** What the baseline profile generator finds the page by, before its body has arrived. */
 private const val CONTENT_PAGE_TAG = "content_page"
@@ -94,8 +94,8 @@ fun ContentDetailScreen(
     contentType: ContentType,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ContentViewModel = koinViewModel(),
-    commentViewModel: CommentViewModel = koinViewModel(),
+    viewModel: ContentViewModel = metroViewModel(),
+    commentViewModel: CommentViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     val loadingState = viewModel.loadingState

@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.metro)
     alias(libs.plugins.licensee)
 }
 
@@ -168,12 +169,7 @@ dependencies {
     // okhttp
     implementation(libs.okhttp.core)
 
-    // Koin
-    implementation(platform(libs.koin.bom))
-    implementation(libs.koin.core)
-    implementation(libs.koin.android)
-    implementation(libs.koin.compose)
-    implementation(libs.koin.compose.viewmodel)
+    implementation(libs.metro.viewmodel.compose)
 
     // Utils
     // Declared, so the app and the tests run the same coroutines rather than one a dependency brought.

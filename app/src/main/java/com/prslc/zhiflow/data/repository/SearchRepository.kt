@@ -10,6 +10,9 @@ import com.prslc.zhiflow.data.mapper.toHotQueries
 import com.prslc.zhiflow.data.mapper.toItems
 import com.prslc.zhiflow.data.mapper.toPeople
 import com.prslc.zhiflow.data.remote.service.SearchService
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 data class SearchResult(
     val items: List<SearchItemDto>,
@@ -20,6 +23,8 @@ data class SearchResult(
 /** The tab a search for people runs in. */
 private const val PEOPLE_TAB = "people"
 
+@SingleIn(AppScope::class)
+@Inject
 class SearchRepository(private val service: SearchService) {
 
     /**

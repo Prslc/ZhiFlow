@@ -32,6 +32,10 @@ import com.prslc.zhiflow.data.repository.UserRepository
 import com.prslc.zhiflow.ui.component.InteractionState
 import com.prslc.zhiflow.ui.component.restoreVotes
 import com.prslc.zhiflow.ui.component.voteChange
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -39,6 +43,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class ContentViewModel(
     private val repository: ContentRepository,
     private val actionRepository: ActionRepository,

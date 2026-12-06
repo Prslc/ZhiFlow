@@ -7,8 +7,13 @@ import com.prslc.zhiflow.core.network.Credentials
 import com.prslc.zhiflow.data.mapper.toCredentials
 import com.prslc.zhiflow.data.remote.service.AuthService
 import com.prslc.zhiflow.data.session.UserSession
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /** Owns the session: obtains it, renews it, drops it, and keeps [CredentialStore] in step. */
+@SingleIn(AppScope::class)
+@Inject
 class AuthRepository(
     private val authService: AuthService,
     private val credentialStore: CredentialStore,

@@ -2,6 +2,9 @@ package com.prslc.zhiflow.core.preference
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,8 +16,10 @@ import kotlinx.serialization.json.Json
  * The list is stored as a JSON array rather than as a joined string, so a phrase carrying whatever
  * character a separator might use comes back as it was written.
  *
- * @param preferences Where the list is kept; Koin supplies the app's own file.
+ * @param preferences The app's shared preferences file.
  */
+@SingleIn(AppScope::class)
+@Inject
 class SearchHistoryStoreImpl(private val preferences: SharedPreferences) : SearchHistoryStore {
 
     private val _queries = MutableStateFlow(readQueries())

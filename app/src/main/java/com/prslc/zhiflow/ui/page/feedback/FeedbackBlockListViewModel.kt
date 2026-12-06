@@ -12,8 +12,15 @@ import com.prslc.zhiflow.data.dto.BlockTag
 import com.prslc.zhiflow.data.dto.KeywordIssue
 import com.prslc.zhiflow.data.repository.FeedbackRepository
 import com.prslc.zhiflow.ui.navigation.FeedbackBlockList
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class FeedbackBlockListViewModel(
     private val repository: FeedbackRepository,
 ) : ViewModel() {

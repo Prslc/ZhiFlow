@@ -14,12 +14,19 @@ import com.prslc.zhiflow.data.model.user.ReadHistoryRequest
 import com.prslc.zhiflow.data.model.user.ZhihuUser
 import com.prslc.zhiflow.data.repository.ActionRepository
 import com.prslc.zhiflow.data.repository.UserRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** What the history calls a profile visit. It is not a content type: a profile is not content. */
 private const val PROFILE_CONTENT_TYPE = "profile"
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class PeopleViewModel(
     private val repository: UserRepository,
     private val actionRepository: ActionRepository,

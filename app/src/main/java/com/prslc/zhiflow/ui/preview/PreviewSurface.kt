@@ -13,24 +13,11 @@ import androidx.compose.ui.platform.UriHandler
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.prslc.zhiflow.ui.component.widget.ImageLightboxController
+import com.prslc.zhiflow.ui.component.widget.LocalImageLightboxController
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.navigation.Navigator
 import com.prslc.zhiflow.ui.navigation.RootVisit
 import com.prslc.zhiflow.ui.theme.ZhiFlowTheme
-import org.koin.compose.KoinApplicationPreview
-import org.koin.dsl.module
-
-/**
- * What a previewed widget is allowed to ask Koin for.
- *
- * A widget that opens the lightbox resolves the controller itself -- `koinInject`, not a parameter,
- * since every screen would otherwise have to carry one. Nothing here starts Koin: a preview has no
- * Application, and [KoinApplicationPreview] builds an isolated instance for the composition rather
- * than touching the global one.
- */
-private val previewModule = module {
-    single { ImageLightboxController() }
-}
 
 /**
  * What every preview in this app is drawn inside.
@@ -43,7 +30,7 @@ private val previewModule = module {
  * - A `LocalNavigator`. It has no default -- reading it without a provider is an error, by design --
  *   and a good many components resolve their own taps through it, so a preview of one would throw
  *   rather than draw. The stack it wraps is never pushed to; a tap in a preview can do nothing.
- * - Koin, for the widgets that resolve the lightbox themselves.
+ * - An isolated lightbox controller for widgets that open images.
  * - A background, at the full width, since most of what is previewed is a row meant to be drawn
  *   edge to edge.
  *
@@ -69,17 +56,19 @@ fun PreviewSurface(
         )
     }
 
-    KoinApplicationPreview(application = { modules(previewModule) }) {
-        ZhiFlowTheme(darkTheme = darkTheme, dynamicColor = false) {
-            CompositionLocalProvider(LocalNavigator provides navigator) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(modifier),
-                    color = MaterialTheme.colorScheme.background,
-                ) {
-                    content()
-                }
+    val lightbox = remember { ImageLightboxController() }
+    ZhiFlowTheme(darkTheme = darkTheme, dynamicColor = false) {
+        CompositionLocalProvider(
+            LocalNavigator provides navigator,
+            LocalImageLightboxController provides lightbox,
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(modifier),
+                color = MaterialTheme.colorScheme.background,
+            ) {
+                content()
             }
         }
     }

@@ -45,13 +45,13 @@ import com.prslc.zhiflow.ui.component.preference.SettingsGroup
 import com.prslc.zhiflow.ui.component.preference.SettingsNavRow
 import com.prslc.zhiflow.ui.component.preference.SettingsRow
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: SettingsViewModel = koinViewModel(),
+    viewModel: SettingsViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     val context = LocalContext.current

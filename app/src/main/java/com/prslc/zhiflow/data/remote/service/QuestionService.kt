@@ -6,11 +6,16 @@ import com.prslc.zhiflow.core.network.safeApiCall
 import com.prslc.zhiflow.core.network.urlOrApiUrl
 import com.prslc.zhiflow.data.model.content.QuestionDetail
 import com.prslc.zhiflow.data.model.feed.QuestionFeedResponse
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.Request
 
 /**
  * Service for fetching question details and their associated answer feeds.
  */
+@SingleIn(AppScope::class)
+@Inject
 class QuestionService(private val api: ApiClient) {
 
     /**

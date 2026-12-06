@@ -61,7 +61,7 @@ import com.prslc.zhiflow.ui.component.preference.LevelSlider
 import com.prslc.zhiflow.ui.component.preference.SettingsGroup
 import com.prslc.zhiflow.ui.component.preference.SettingsRow
 import com.prslc.zhiflow.ui.component.richtext.ReadingText
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlin.math.roundToInt
 
 /**
@@ -75,7 +75,7 @@ import kotlin.math.roundToInt
 fun ReadingSettingsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ReadingSettingsViewModel = koinViewModel(),
+    viewModel: ReadingSettingsViewModel = metroViewModel(),
 ) {
     val readingProgress by viewModel.readingProgress.collectAsStateWithLifecycle()
     val barsFollowScroll by viewModel.barsFollowScroll.collectAsStateWithLifecycle()

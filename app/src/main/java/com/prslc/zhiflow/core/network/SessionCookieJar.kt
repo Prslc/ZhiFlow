@@ -2,6 +2,9 @@ package com.prslc.zhiflow.core.network
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.Cookie
 import okhttp3.CookieJar
 import okhttp3.HttpUrl
@@ -16,6 +19,8 @@ import okhttp3.HttpUrl
  * Survives restarts: the cookies outlive the process by weeks, and a sign-in whose cookies were
  * lost would come back as an unauthenticated request holding a good token.
  */
+@SingleIn(AppScope::class)
+@Inject
 class SessionCookieJar(private val sharedPreferences: SharedPreferences) : CookieJar {
 
     private val lock = Any()

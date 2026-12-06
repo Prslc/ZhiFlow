@@ -5,6 +5,9 @@ import com.prslc.zhiflow.core.exception.onApiFailure
 import com.prslc.zhiflow.core.network.CredentialStore
 import com.prslc.zhiflow.core.network.SessionGate
 import com.prslc.zhiflow.data.repository.AuthRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,6 +26,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * needs, which the server issues once per install — and a session is refreshed by the response
  * that finds it past the point marked on it.
  */
+@SingleIn(AppScope::class)
+@Inject
 class SessionManager(
     private val credentialStore: CredentialStore,
     private val authRepository: AuthRepository,

@@ -58,14 +58,13 @@ import com.prslc.zhiflow.data.model.content.ZhihuImage
 import com.prslc.zhiflow.data.remote.parser.model.InlineFormulaMeta
 import com.prslc.zhiflow.data.remote.parser.model.RichTextElement
 import com.prslc.zhiflow.ui.component.common.AuthorFollowButton
-import com.prslc.zhiflow.ui.component.widget.ImageLightboxController
 import com.prslc.zhiflow.ui.component.widget.LightboxItem
+import com.prslc.zhiflow.ui.component.widget.LocalImageLightboxController
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.navigation.Navigator
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleAnswerAuthor
-import org.koin.compose.koinInject
 
 /** The items [ContentBodyList] lays out before the body: the author's row. */
 private const val LEADING_ITEMS = 1
@@ -252,7 +251,7 @@ fun ContentBodyList(
     onSegmentLikeClick: (String) -> Unit = {},
     onProgress: (ReadingPosition) -> Unit,
 ) {
-    val lightbox = koinInject<ImageLightboxController>()
+    val lightbox = LocalImageLightboxController.current
     val latestElements = rememberUpdatedState(elements)
     val onImageClick: (ZhihuImage) -> Unit = remember(latestElements, lightbox) {
         { tapped -> lightbox.open(bodyPages(latestElements.value()), tapped) }

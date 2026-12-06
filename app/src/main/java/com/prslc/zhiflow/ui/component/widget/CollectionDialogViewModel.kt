@@ -11,8 +11,15 @@ import com.prslc.zhiflow.core.exception.onApiFailure
 import com.prslc.zhiflow.data.model.content.ContentType
 import com.prslc.zhiflow.data.model.user.ZhihuCollection
 import com.prslc.zhiflow.data.repository.CollectionRepository
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.launch
 
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+@Inject
 class CollectionDialogViewModel(private val repository: CollectionRepository) : ViewModel() {
 
     @Immutable

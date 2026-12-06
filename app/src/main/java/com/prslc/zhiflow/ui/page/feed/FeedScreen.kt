@@ -51,7 +51,7 @@ import com.prslc.zhiflow.ui.component.common.pagingFooter
 import com.prslc.zhiflow.ui.navigation.LocalNavigator
 import com.prslc.zhiflow.ui.preview.AppPreviews
 import com.prslc.zhiflow.ui.preview.PreviewSurface
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 /** The row's own height, inside the space above it. */
 private val SearchEntryHeight = 44.dp
@@ -69,7 +69,7 @@ private const val FEED_LIST_TAG = "feed_list"
 fun FeedScreen(
     onItemLongClick: (String, String) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: FeedViewModel = koinViewModel(),
+    viewModel: FeedViewModel = metroViewModel(),
 ) {
     LaunchedEffect(Unit) {
         viewModel.loadIfEmpty()

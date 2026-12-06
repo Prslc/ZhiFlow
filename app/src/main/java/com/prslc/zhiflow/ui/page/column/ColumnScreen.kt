@@ -69,7 +69,7 @@ import com.prslc.zhiflow.ui.preview.PreviewSurface
 import com.prslc.zhiflow.ui.preview.sampleColumn
 import com.prslc.zhiflow.ui.preview.sampleColumnInWords
 import com.prslc.zhiflow.ui.preview.sampleColumnItems
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 private val AvatarSize = 56.dp
 private val Gutter = 20.dp
@@ -91,7 +91,7 @@ fun ColumnScreen(
     urlToken: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ColumnViewModel = koinViewModel(),
+    viewModel: ColumnViewModel = metroViewModel(),
 ) {
     val navigator = LocalNavigator.current
     LaunchedEffect(urlToken) { viewModel.loadColumn(urlToken) }

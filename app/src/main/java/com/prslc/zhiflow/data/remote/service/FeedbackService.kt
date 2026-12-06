@@ -13,6 +13,9 @@ import com.prslc.zhiflow.data.model.feedback.DELIVER_NORMAL
 import com.prslc.zhiflow.data.model.feedback.FeedRootBlock
 import com.prslc.zhiflow.data.model.feedback.NegativeFeedbackPanel
 import com.prslc.zhiflow.data.model.feedback.SCENE_RECOMMEND
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
@@ -22,6 +25,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 private const val TEXT_PLAIN = "text/plain;charset=UTF-8"
 
 /** Service for the "not interested" panel and the block page it leads to. */
+@SingleIn(AppScope::class)
+@Inject
 class FeedbackService(private val api: ApiClient) {
 
     /**
